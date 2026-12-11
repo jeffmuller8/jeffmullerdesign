@@ -1536,3 +1536,68 @@ blockquote {
     min-height: 1.25em;
   }
 }
+
+// Cast Lite: branding image with a callout sidebar
+.brand-sidebar {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 2rem 0;
+
+  &__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  &__aside {
+    background: var(--bg-secondary);
+    border-left: 3px solid #D18D04;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.85em;
+    line-height: 1.5;
+
+    h4 {
+      margin: 0 0 0.75rem;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 0.6rem;
+    }
+  }
+
+  &__fine-print {
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 0 !important;
+  }
+
+  @media (max-width: $on-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Phone screenshots in project galleries: show more of the screen, from the top
+.project-gallery .gallery-item.phone-shot img {
+  height: 420px;
+  object-position: top;
+}
+
+.project-gallery .gallery-item.phone-shot--bottom img {
+  object-position: bottom;
+}
+.project-gallery .gallery-item.phone-shot--full img { object-fit: contain; background: var(--bg-secondary); }
+.project-gallery .gallery-item.phone-shot--player img { object-position: center 12%; }
+.project-gallery .gallery-item.card-strip { grid-column: 1 / -1; }
+.project-gallery .gallery-item.card-strip img { height: auto; }
+.project-gallery .gallery-item.phone-shot--queue img { object-position: center 62%; }
+// Cast Lite: GitHub repo link
+.repo-link a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; border: 1px solid currentColor; border-radius: 6px; font-weight: 500; text-decoration: none; }
+.repo-link a:hover { opacity: 0.85; }
+.photo-credit { font-size: 0.8em; color: var(--text-muted); margin-top: 2rem; }
